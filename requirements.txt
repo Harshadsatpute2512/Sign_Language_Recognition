@@ -1,0 +1,27 @@
+# Python dependencies for ISL Static Sign Recognition project
+
+# Core ML and Data Processing
+numpy==1.24.3
+pandas==2.0.3
+scikit-learn==1.3.0
+joblib==1.3.1
+
+# Computer Vision and MediaPipe
+opencv-python==4.8.0.74
+mediapipe==0.10.14
+
+# Web Application
+streamlit==1.28.1
+streamlit-webrtc==0.47.0
+
+# Logging and Config
+pyyaml==6.0
+python-dotenv==1.0.0
+
+# Testing
+pytest==7.4.0
+pytest-cov==4.1.0
+
+# Utilities
+tqdm==4.66.1
+Pillow==10.0.0

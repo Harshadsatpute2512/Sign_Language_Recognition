@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (CRITICAL - never commit data)
+data/raw/
+data/processed/*.npy
+logs/
+*.log
+
+# Model files
+*.joblib
+*.pkl
+*.h5
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS temp files
+.env
+.env.local

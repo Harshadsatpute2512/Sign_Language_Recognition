@@ -1,0 +1,149 @@
+# ISL Static Sign Recognition - Configuration File
+# All paths, hyperparameters, and settings in one place
+
+# ============================================================================
+# DATA PATHS
+# ============================================================================
+data:
+  raw_path: "D:/Sign Language Recognition/isl_static_rf/data/raw"
+  processed_path: "data/processed"
+  features_file: "data/processed/features.npy"
+  labels_file: "data/processed/labels.npy"
+  
+# ============================================================================
+# MODEL PATHS
+# ============================================================================
+models:
+  rf_model_path: "models/rf_model.joblib"  # Trained Random Forest model
+  label_encoder_path: "models/label_encoder.joblib"  # Label string encoder
+  
+# ============================================================================
+# LOGGING
+# ============================================================================
+logging:
+  log_dir: "logs"
+  training_log: "logs/training.log"
+  inference_log: "logs/inference.log"
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  
+# ============================================================================
+# MEDIAPIPE SETTINGS
+# ============================================================================
+mediapipe:
+  use_hand_landmarks: true  # Extract hand landmarks
+  num_hand_landmarks: 21  # MediaPipe Hand has 21 landmarks per hand
+  num_hands: 2  # Detect up to 2 hands
+  confidence_threshold: 0.5  # Minimum confidence for hand detection
+  
+# ============================================================================
+# RANDOM FOREST HYPERPARAMETERS
+# ============================================================================
+random_forest:
+  n_estimators: 200  # Number of trees in the forest
+  max_depth: 20  # Maximum depth of trees
+  min_samples_split: 5  # Minimum samples to split a node
+  min_samples_leaf: 2  # Minimum samples in leaf node
+  random_state: 42  # For reproducibility
+  n_jobs: -1  # Use all available CPU cores
+  criterion: "gini"  # Or "entropy"
+  
+# ============================================================================
+# TRAINING SETTINGS
+# ============================================================================
+training:
+  test_size: 0.2  # 80% train, 20% test
+  val_size: 0.1  # 10% of train as validation
+  random_state: 42
+  batch_process: true  # Process images in batches
+  batch_size: 32
+  
+# ============================================================================
+# INFERENCE SETTINGS
+# ============================================================================
+inference:
+  prediction_confidence_threshold: 0.3  # Minimum confidence to display prediction
+  smoothing_window: 1  # Number of frames to smooth predictions (1 = no smoothing)
+  frame_skip: 1  # Process every Nth frame (1 = process all frames, 2 = skip every other)
+  
+# ============================================================================
+# WEBAPP SETTINGS (STREAMLIT)
+# ============================================================================
+webapp:
+  page_title: "ISL Sign Recognition"
+  page_icon: "🤟"
+  layout: "wide"  # or "centered"
+  camera_input_confidence: 0.6  # Show landmarks if confidence > this
+  max_transcript_history: 500  # Keep last N predictions in memory
+  export_format: "csv"  # "csv" or "txt"
+  
+# ============================================================================
+# ISL CLASSES (Character labels from Mendeley dataset)
+# ============================================================================
+classes:
+  alphabets:
+    - "A"
+    - "B"
+    - "C"
+    - "D"
+    - "E"
+    - "F"
+    - "G"
+    - "H"
+    - "I"
+    - "J"
+    - "K"
+    - "L"
+    - "M"
+    - "N"
+    - "O"
+    - "P"
+    - "Q"
+    - "R"
+    - "S"
+    - "T"
+    - "U"
+    - "V"
+    - "W"
+    - "X"
+    - "Y"
+    - "Z"
+    
+  hindi_vowels:
+    - "अ"
+    - "आ"
+    - "इ"
+    - "ई"
+    - "उ"
+    - "ऊ"
+    - "ऋ"
+    - "ॐ"
+    
+  numerals:
+    - "0"
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+    - "5"
+    - "6"
+    - "7"
+    - "8"
+    - "9"
+    
+# ============================================================================
+# FEATURE ENGINEERING
+# ============================================================================
+features:
+  normalize_landmarks: true  # Normalize landmark coordinates
+  normalization_method: "relative_to_wrist"  # "min_max", "z_score", "relative_to_wrist"
+  flatten_hands: true  # Flatten both hands into single vector
+  use_hand_visibility: false  # Include visibility score in features
+  
+# ============================================================================
+# AUGMENTATION (Optional - for future expansion)
+# ============================================================================
+augmentation:
+  enabled: false  # Set to true to enable data augmentation
+  rotation_range: 15
+  scale_range: 0.1
+  noise_range: 0.05
